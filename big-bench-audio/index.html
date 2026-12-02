@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Big-Bench Audio · 分数总览与逐案例</title>
+  <link rel="stylesheet" href="./style.css?v=20261202-fullwidth">
+  <link rel="stylesheet" href="./token-viewer.css?v=20261130-v182-think">
+  <script defer src="./token-viewer.js?v=20261130-v182-think"></script>
+  <script defer src="./browser.js?v=20261202-ghpages"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="page-width navigation" aria-label="项目导航">
+      <a href="../" target="_top">← 全双工语音数据与评测首页</a>
+      <a href="../#minecpm" target="_top">MineCPM 训练数据</a>
+      <a href="../#benchmark" target="_top">全双工 Benchmark 调研</a>
+      <a href="./" aria-current="page">Big-Bench Audio 评测</a>
+    </nav>
+  </header>
+  <main class="page-width">
+    <header class="page-title">
+      <h1>Big-Bench Audio <span>模型评测</span></h1>
+      <p>纯语音多步逻辑推理基准 · 4 分类共 1,000 题（Formal Fallacies / Navigate / Object Counting / Web of Lies 各 250 题）· 全量 12 模型总榜 + MineCPM V1.8.6（ON / OFF）100 条抽样逐案例</p>
+      <div class="coverage" id="coverage"></div>
+    </header>
+    <p id="error" class="notice error" role="alert" hidden></p>
+    <div class="view-bar">
+      <nav class="view-tabs" aria-label="评测视图">
+        <button type="button" id="show-scores" aria-pressed="true">分数总览</button>
+        <button type="button" id="show-cases" aria-pressed="false">逐案例</button>
+      </nav>
+      <div class="model-tools">
+        <label for="model">模型</label><select id="model" aria-label="选择模型"></select>
+        <label for="track">轨道</label>
+        <select id="track" aria-label="选择评分轨道">
+          <option value="text">Thinker Text 轨</option>
+          <option value="asr">End-to-End Audio→ASR 轨</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="score-view">
+      <section class="panel comparison-panel" aria-labelledby="comparison-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="comparison-heading">模型整体分数对比</h2>
+            <p id="comparison-sub">含本机全量 1,000 题实测模型（蓝色高亮，12 个模型）与官方榜单/论文参考基线（灰色）</p>
+          </div>
+        </header>
+        <div class="table-scroll" id="model-summary"></div>
+        <div class="table-note" id="comparison-note"></div>
+      </section>
+
+      <section class="panel scores-panel" aria-labelledby="score-heading" style="margin-bottom:1.1rem;">
+        <header class="section-header">
+          <div>
+            <h2 id="score-heading">当前模型分子集明细</h2>
+            <p id="score-model"></p>
+          </div>
+        </header>
+        <div class="table-scroll" id="split-scores"></div>
+        <div class="table-note" id="glossary"></div>
+      </section>
+
+      <section class="panel scores-panel" aria-labelledby="featured-heading">
+        <header class="section-header">
+          <div>
+            <h2 id="featured-heading">代表性主案例速览（点击直达逐案例）</h2>
+            <p id="featured-sub">按分类精选典型错例与通过案例，便于快速定位「边听边思考」的改进切入点</p>
+          </div>
+        </header>
+        <div class="featured-grid" id="featured-grid"></div>
+      </section>
+    </div>
+
+    <section class="cases-section" id="cases-section" aria-labelledby="cases-heading" hidden>
+      <header class="section-header cases-header">
+        <div><h2 id="cases-heading">逐案例浏览</h2><p id="case-count" aria-live="polite"></p></div>
+        <div class="filters">
+          <label>搜索<input type="search" id="query" placeholder="案例 ID / 题干 / 回复关键词"></label>
+          <label>分类 / 子集<select id="group"><option value="">全部</option></select></label>
+          <label>判分结果
+            <select id="outcome">
+              <option value="">全部</option>
+              <option value="pass">通过 / 高分</option>
+              <option value="fail">未通过 / 低分</option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div class="case-layout">
+        <aside class="panel case-sidebar">
+          <ul class="case-list" id="case-list"></ul>
+          <div class="list-footer">
+            <button type="button" id="prev-page">上一页</button>
+            <span id="page-number"></span>
+            <button type="button" id="next-page">下一页</button>
+          </div>
+        </aside>
+        <article class="panel case-detail">
+          <p class="notice" id="status" role="status">正在读取案例…</p>
+          <div id="case-detail" hidden>
+            <header class="case-header">
+              <div><h3 id="case-title"></h3><p id="case-meta"></p></div>
+              <div class="case-stepper">
+                <button type="button" id="prev-case">上一条</button>
+                <button type="button" id="next-case">下一条</button>
+              </div>
+            </header>
+            <div id="audio-area"></div>
+            <div class="duplex-workspace is-single" id="duplex-workspace">
+              <section id="dialogue-timeline" class="case-section">
+                <div class="ws-head">
+                  <h4>可视化时间轴进度条（用户提问 × 思考 × 模型回复）</h4>
+                  <div class="dialogue-controls">
+                    <button type="button" data-dialogue-action="toggle">▶ 开始播放</button>
+                    <button type="button" data-dialogue-action="restart">↺ 从零开始</button>
+                  </div>
+                </div>
+                <div class="tl-progress-bar">
+                  <div class="tl-progress-top">
+                    <span>会话时间轴（播放时与右侧 Unit 实时同步）</span>
+                    <output id="timeline-time">0.00 / 0.00 s</output>
+                  </div>
+                  <input id="timeline-range" type="range" min="0" max="1" step="0.02" value="0" aria-label="拖动可视化时间轴进度条">
+                </div>
+                <div class="tl-play-opts">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <label><input type="checkbox" id="follow-audio" checked><span>右侧 Unit 随播放自动滚动</span></label>
+                    <button type="button" id="locate-audio">定位当前 unit</button>
+                  </div>
+                  <label>时间轴缩放
+                    <select id="timeline-zoom">
+                      <option value="12">紧凑</option>
+                      <option value="22" selected>正常</option>
+                      <option value="40">放大</option>
+                      <option value="65">细看</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="timeline-legend" id="timeline-legend">
+                  <span class="leg-user">用户提问</span>
+                  <span class="leg-think" id="leg-think" hidden>边听边想 &lt;think&gt;</span>
+                  <span class="leg-assistant">模型口播 / 回复</span>
+                </div>
+                <div class="timeline-scroll" id="timeline-scroll">
+                  <div class="timeline-chart" id="timeline-chart"></div>
+                </div>
+                <p id="timeline-now" class="timeline-now" aria-live="polite">点击「▶ 开始播放」或拖动进度条 / 点击任意色块即可联动定位。</p>
+                <div id="timeline-events" class="tl-events"></div>
+              </section>
+              <section class="case-section" id="token-sequence-section" hidden>
+                <div class="ws-head">
+                  <h4>完整推理 Token 序列（逐 Unit 检查 · 同 duplex-v211）</h4>
+                  <div class="dialogue-controls">
+                    <button type="button" data-dialogue-action="toggle">▶ 开始播放</button>
+                    <button type="button" data-dialogue-action="restart">↺ 从零开始</button>
+                  </div>
+                </div>
+                <div id="token-sequence-host"></div>
+              </section>
+            </div>
+            <div id="turns-area"></div>
+            <div class="detail-grid" id="response-grid"></div>
+            <section class="case-section" id="judge-section">
+              <h4>官方评判详情</h4>
+              <div id="judge-body"></div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

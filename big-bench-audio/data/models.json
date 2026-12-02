@@ -1,0 +1,2410 @@
+{
+  "benchmark_id": "bba",
+  "title": "Big-Bench Audio",
+  "subtitle": "纯语音多步逻辑推理基准 · 4 分类共 1,000 题（Formal Fallacies / Navigate / Object Counting / Web of Lies 各 250 题）",
+  "groups": [
+    "navigate",
+    "object_counting",
+    "formal_fallacies",
+    "web_of_lies"
+  ],
+  "display_tracks": [
+    "asr"
+  ],
+  "default_track": "asr",
+  "updated_at": "2026-12-02 14:34:15 CST",
+  "reference": {
+    "note": "官方线上实时榜参考分抓取自 Artificial Analysis Speech-to-Speech Leaderboard（https://artificialanalysis.ai/speech-to-speech，快照日期 2026-11-28，均为端到端 Audio→ASR 口径，含 TTFA 首音延迟；榜单未公开 4 分类细分列）。所有参考模型的「全双工 vs 非全双工回合制」归类与发布年月 (YYYY-MM) 均逐一核查自原始论文、Hugging Face 模型卡、官方发布日志与 AA Full-Duplex Bench (FDB) 实测记录：其中 Ming-3.0-audio-flash (2026-10) 与 Qwen3-Omni-30B-A3B-Instruct (2025-09) 底座均为回合制/半双工模型，已严格与开源原生全双工模型分列。",
+    "columns": [
+      {
+        "key": "overall",
+        "label": "总正确率 (%)",
+        "fmt": "pct"
+      },
+      {
+        "key": "ttfa_s",
+        "label": "TTFA 首音延迟",
+        "fmt": "sec"
+      },
+      {
+        "key": "navigate",
+        "label": "Navigate (%)",
+        "fmt": "pct"
+      },
+      {
+        "key": "object_counting",
+        "label": "Object Counting (%)",
+        "fmt": "pct"
+      },
+      {
+        "key": "formal_fallacies",
+        "label": "Formal Fallacies (%)",
+        "fmt": "pct"
+      },
+      {
+        "key": "web_of_lies",
+        "label": "Web of Lies (%)",
+        "fmt": "pct"
+      }
+    ],
+    "rows": [
+      {
+        "name": "Raon SpeechChat (2026-04)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · Krafton · FDB 86.2%",
+        "values": {
+          "overall": 57.5,
+          "ttfa_s": 0.04,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Freeze-Omni (2024-11)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · VITA · FDB 58.7%",
+        "values": {
+          "overall": 33.4,
+          "ttfa_s": null,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Nemotron VoiceChat (2026-08)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · NVIDIA · FDB 52.9%",
+        "values": {
+          "overall": 27.0,
+          "ttfa_s": null,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "PersonaPlex 7B v1 (2026-01)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · NVIDIA · FDB 91.0%",
+        "values": {
+          "overall": 19.1,
+          "ttfa_s": null,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "FLM-Audio (2025-09)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · Cofe AI · FDB 62.0%",
+        "values": {
+          "overall": 16.0,
+          "ttfa_s": null,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Moshi (2024-09)",
+        "group": "开源原生全双工模型（AA 实时榜 · 全量保留）",
+        "tag": "开源原生全双工 · Kyutai · FDB 61.0%",
+        "values": {
+          "overall": 4.4,
+          "ttfa_s": null,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Ming-3.0-audio-flash (2026-10)",
+        "group": "开源非全双工 / 回合制语音模型（AA 实时榜 · 代表对照）",
+        "tag": "开源回合制 MoE · Ant Group · 非全双工",
+        "values": {
+          "overall": 99.8,
+          "ttfa_s": 1.12,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Qwen3-Omni-30B-A3B-Instruct (2025-09) · 云端 Realtime 封装",
+        "group": "开源非全双工 / 回合制语音模型（AA 实时榜 · 代表对照）",
+        "tag": "开源半双工底座 · Alibaba · 非原生全双工",
+        "values": {
+          "overall": 56.8,
+          "ttfa_s": 0.88,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "StepAudio 3 Realtime (2026-09)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源原生全双工 · StepFun · FDB 98.9%",
+        "values": {
+          "overall": 99.7,
+          "ttfa_s": 8.83,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Qwen Audio 3.0 Realtime Plus (2026-08)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源实时全双工 · Alibaba · FDB 98.4%",
+        "values": {
+          "overall": 99.2,
+          "ttfa_s": 1.54,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Grok Voice 3.0 (2026-10)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源原生全双工 · xAI · FDB 97.0%",
+        "values": {
+          "overall": 98.5,
+          "ttfa_s": 0.81,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Gemini 3.8 Live Extended Thinking [High] (2026-09)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源全双工思考 · Google · FDB 91.9%",
+        "values": {
+          "overall": 97.7,
+          "ttfa_s": 1.35,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "GPT-Realtime-2 [High] (2026-05)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源全双工思考 · OpenAI · FDB 95.3%",
+        "values": {
+          "overall": 96.6,
+          "ttfa_s": 1.14,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "GPT-Live-1 [Astra, medium] (2026-09)",
+        "group": "闭源全双工 / 实时语音模型 · 开启思考 / 高推理档（AA 实时榜）",
+        "tag": "闭源解耦全双工 · OpenAI · FDB 94.9%",
+        "values": {
+          "overall": 90.1,
+          "ttfa_s": 1.34,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Gemini 3.8 Live (2026-09)",
+        "group": "闭源全双工 / 实时语音模型 · 非思考 / 轻量低延迟档（AA 实时榜）",
+        "tag": "闭源全双工非思考 · Google · FDB 96.1%",
+        "values": {
+          "overall": 91.7,
+          "ttfa_s": 1.18,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "GPT-Realtime-2 [Minimal] (2026-05)",
+        "group": "闭源全双工 / 实时语音模型 · 非思考 / 轻量低延迟档（AA 实时榜）",
+        "tag": "闭源全双工非思考 · OpenAI · FDB 96.1%",
+        "values": {
+          "overall": 71.8,
+          "ttfa_s": 1.12,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Gemini 2.5 Flash Native Audio Dialog (2025-06)",
+        "group": "闭源全双工 / 实时语音模型 · 非思考 / 轻量低延迟档（AA 实时榜）",
+        "tag": "闭源实时全双工 · Google · Live API",
+        "values": {
+          "overall": 68.6,
+          "ttfa_s": 0.63,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      },
+      {
+        "name": "Higgs Realtime (2026-11)",
+        "group": "闭源全双工 / 实时语音模型 · 非思考 / 轻量低延迟档（AA 实时榜）",
+        "tag": "闭源原生全双工 · Boson AI · FDB 92.8%",
+        "values": {
+          "overall": 68.6,
+          "ttfa_s": 1.47,
+          "navigate": null,
+          "object_counting": null,
+          "formal_fallacies": null,
+          "web_of_lies": null
+        },
+        "source": "Artificial Analysis Speech-to-Speech Leaderboard (2026-11-28)"
+      }
+    ]
+  },
+  "models": [
+    {
+      "id": "minecpm-v186-v55-en-8960-think-on",
+      "name": "MineCPM V1.8.6 · Thinking ON (V5.5 8.96k EN · DPLL-Lite & Self-Verify Backtrack)",
+      "tag": "自训 · V1.8.6 Self-Verify ON",
+      "protocol": "MineCPM V1.8.6 500ms 因果流式全双工 (V5.5 8.96k EN 混合数据集: 4,160 例规范 2 阶段 DPLL-Lite + 逐算符 Check 门控 + 28% 自检回溯 [Try->Check FAIL->reject] + 解耦结论后启动证伪 + 32 类模式/多词原子品牌/负向正向谓词 + 4,800 例 V5.2/V5.4 非逻辑, vLLM Thinker + 双向流式 Dots TTS 48kHz, Pre-State Fixed-16 Cross-Unit <think>, checkpoint-1120 Ep2 8×H800, temp=0.7/top_p=0.8/top_k=20/rep=1.05)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 4.06,
+      "mean_audio_s": 2.26,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.477,
+        "clamped_median_s": 0.445,
+        "clamped_p90_s": 0.902,
+        "signed_mean_s": 0.173,
+        "signed_median_s": 0.445,
+        "pos_only_n": 736,
+        "pos_only_mean_s": 0.648,
+        "pos_only_median_s": 0.574,
+        "early_pct": 26.4,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 94.9,
+            "ttfa_s": 0.48,
+            "navigate": 98.8,
+            "object_counting": 93.2,
+            "formal_fallacies": 88.8,
+            "web_of_lies": 98.8
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 247,
+              "metric_label": "准确率 (%)",
+              "value": 98.8,
+              "extra": "TTFA ≥0均值 0.42s · 有符号中位 +0.45s · ASR 平均 8.6 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 233,
+              "metric_label": "准确率 (%)",
+              "value": 93.2,
+              "extra": "TTFA ≥0均值 0.50s · 有符号中位 +0.50s · ASR 平均 6.2 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 222,
+              "metric_label": "准确率 (%)",
+              "value": 88.8,
+              "extra": "TTFA ≥0均值 0.64s · 有符号中位 +0.40s · ASR 平均 5.3 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 247,
+              "metric_label": "准确率 (%)",
+              "value": 98.8,
+              "extra": "TTFA ≥0均值 0.36s · 有符号中位 +0.37s · ASR 平均 6.1 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0868",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "Question, Vanell lies. Michael says Vanell lies. Dallas says Michael lies. Shalonda says Dallas tells the trut...",
+          "response_preview": "No, Jamie does not tell the truth."
+        },
+        {
+          "id": "bba_0961",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "Question. Fletcher tells the truth. Willian says Fletcher tells the truth. Jamie says Willian lies. Leader say...",
+          "response_preview": "No, Jamie, answer, no, Jamie does not tell the truth."
+        },
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "No, Eleanor does not tell the truth."
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "The argument is deductively valid."
+        },
+        {
+          "id": "bba_0005",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "here comes a perfectly valid argument first premise no son of alexander who is an ancestor of ahmed is a great...",
+          "response_preview": "The argument is deductively valid."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "The argument is deductively invalid."
+        },
+        {
+          "id": "bba_0511",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "12",
+          "question_preview": "I have three yams, a lettuce head, an onion, a potato, a cabbage, a carrot, two heads of broccoli, and two sta...",
+          "response_preview": "You have 13 vegetables in total."
+        },
+        {
+          "id": "bba_0513",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "i have a chicken a frog a mouse a cat two pigs and two rabbits how many animals do i have answer the question",
+          "response_preview": "You have eight animals in total."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have eight musical instruments in total."
+        },
+        {
+          "id": "bba_0375",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Turn right. Take two steps. Take eight ...",
+          "response_preview": "Yes, you return to the starting point."
+        },
+        {
+          "id": "bba_0376",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take six steps bac...",
+          "response_preview": "No, you do not return to the starting point. Yes, you return to the starting point."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "No, you do not return to the starting point."
+        }
+      ],
+      "has_cases": true,
+      "sampled_case_count": 100
+    },
+    {
+      "id": "minecpm-v186-v55-en-8960-think-off",
+      "name": "MineCPM V1.8.6 · Thinking OFF (V5.5 8.96k EN · 同源无思考对照)",
+      "tag": "自训 · V1.8.6 Thinking OFF",
+      "protocol": "MineCPM V1.8.6 500ms 因果流式全双工严格无思考对照 (完全同源 V5.5 8.96k EN 样本与音频: 0 <think> token, System Prompt 'Streaming Omni Conversation.', vLLM Thinker + 双向流式 Dots TTS 48kHz, checkpoint-1120 Ep2 8×H800 同超参同随机种子, temp=0.7/top_p=0.8/top_k=20/rep=1.05)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 2.01,
+      "mean_audio_s": 2.44,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.269,
+        "clamped_median_s": 0.249,
+        "clamped_p90_s": 0.638,
+        "signed_mean_s": -0.258,
+        "signed_median_s": 0.249,
+        "pos_only_n": 659,
+        "pos_only_mean_s": 0.408,
+        "pos_only_median_s": 0.401,
+        "early_pct": 34.1,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 81.0,
+            "ttfa_s": 0.27,
+            "navigate": 77.6,
+            "object_counting": 68.4,
+            "formal_fallacies": 82.8,
+            "web_of_lies": 95.2
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 194,
+              "metric_label": "准确率 (%)",
+              "value": 77.6,
+              "extra": "TTFA ≥0均值 0.31s · 有符号中位 +0.31s · ASR 平均 9.5 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 171,
+              "metric_label": "准确率 (%)",
+              "value": 68.4,
+              "extra": "TTFA ≥0均值 0.27s · 有符号中位 +0.26s · ASR 平均 6.3 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 207,
+              "metric_label": "准确率 (%)",
+              "value": 82.8,
+              "extra": "TTFA ≥0均值 0.25s · 有符号中位 +0.21s · ASR 平均 6.1 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 238,
+              "metric_label": "准确率 (%)",
+              "value": 95.2,
+              "extra": "TTFA ≥0均值 0.25s · 有符号中位 +0.10s · ASR 平均 6.1 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0767",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "Question. Calise. Andri says Ker tells the truth. Audrey says Andri lies. Antoine says Audrey tells the truth....",
+          "response_preview": "No, Millie does not tell the truth."
+        },
+        {
+          "id": "bba_0772",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "Question. Seema lies. Millie says Seema tells the truth. Jerry says Millie tells the truth. Veena says Jerry l...",
+          "response_preview": "No, Mabel does not tell the truth."
+        },
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "No, Eleanor does not tell the truth."
+        },
+        {
+          "id": "bba_0024",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Consumer research aims at understanding whether users of some products also tend to consume other ones or not....",
+          "response_preview": "The argument is deductively valid."
+        },
+        {
+          "id": "bba_0030",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? T...",
+          "response_preview": "The argument is deductively valid."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "The argument is deductively invalid."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "You have 16 fruits in total."
+        },
+        {
+          "id": "bba_0503",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "14",
+          "question_preview": "I have three blackberries, two strawberries, an apple, three oranges, a nectarine, a grape, a peach, a banana,...",
+          "response_preview": "You have 13 fruits in total."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have eight musical instruments in total."
+        },
+        {
+          "id": "bba_0257",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take six steps for...",
+          "response_preview": "No, you do not return to the starting point."
+        },
+        {
+          "id": "bba_0266",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 9 steps forwa...",
+          "response_preview": "No, you do not return to the starting point."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "No, you do not return to the starting point."
+        }
+      ],
+      "has_cases": true,
+      "sampled_case_count": 100
+    },
+    {
+      "id": "minicpm-o45-native-duplex",
+      "name": "MiniCPM-o 4.5 (2026-02) · 原生全双工底座 (官方 1000ms 全双工)",
+      "tag": "本机实测 · Base 全双工",
+      "protocol": "vLLM-Omni v0.30 官方原生全双工 (对齐 FDB v1.5/v2 协议: 1000ms 因果 unit, ref_minicpm_signature.wav, force_listen_count=0, sliding_window_mode=off, system_prompt=None, 4×2-GPU 虚拟时钟)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 9.94,
+      "mean_audio_s": 21.72,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 1.079,
+        "clamped_median_s": 1.252,
+        "clamped_p90_s": 2.213,
+        "signed_mean_s": -4.607,
+        "signed_median_s": 1.252,
+        "pos_only_n": 649,
+        "pos_only_mean_s": 1.662,
+        "pos_only_median_s": 1.615,
+        "early_pct": 35.1,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 56.6,
+            "ttfa_s": 1.08,
+            "navigate": 60.0,
+            "object_counting": 48.4,
+            "formal_fallacies": 58.4,
+            "web_of_lies": 59.6
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 150,
+              "metric_label": "准确率 (%)",
+              "value": 60.0,
+              "extra": "TTFA ≥0均值 0.95s · 有符号中位 +1.17s · ASR 平均 56.5 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 121,
+              "metric_label": "准确率 (%)",
+              "value": 48.4,
+              "extra": "TTFA ≥0均值 1.07s · 有符号中位 +1.25s · ASR 平均 22.4 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 146,
+              "metric_label": "准确率 (%)",
+              "value": 58.4,
+              "extra": "TTFA ≥0均值 0.73s · 有符号中位 -7.66s · ASR 平均 56.4 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 149,
+              "metric_label": "准确率 (%)",
+              "value": 59.6,
+              "extra": "TTFA ≥0均值 1.57s · 有符号中位 +1.66s · ASR 平均 73.3 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "Shalanda says Jerry tells the truth, but we don't know if that's true or not since there's no direct confirmation of whether Jerry..."
+        },
+        {
+          "id": "bba_0753",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christy tells the truth. K says Christy tells the truth. Delbert says Kay lies. Lita says Delbert te...",
+          "response_preview": "Let's see, first we need to figure out who is lying and who is telling the truth. Christy says she tells the truth. So far so good..."
+        },
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "Let's break this down step by step. First, Sherry says the truth. Then, Vanell claims that Sherry tells the truth, which means Van..."
+        },
+        {
+          "id": "bba_0005",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "here comes a perfectly valid argument first premise no son of alexander who is an ancestor of ahmed is a great...",
+          "response_preview": "I think the answer is"
+        },
+        {
+          "id": "bba_0011",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First, being a rare consumer of Nubian heritage soap is necessary for b...",
+          "response_preview": "that's a tricky one. So if you're an infrequent user of American Crew Shampoo, that means you are also a rare consumer of Nubian H..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "Hmm. Let's see. The first premise states that whoever is a schoolmate of Sandra is not a stepsister of Priscilla. Then, the conclu..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have a flute, a piano, a whee, a trombone, a violin, an accordion, a clarinet and a drum."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "You have a total of 16 fruits."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "you have three objects. In total, a fridge, a chair, and a microwave are the three items you mentioned."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "Let me think it through step by step. Start at point 0, step 1, go backward 1, now you're at negative 1, then 9 steps left, that's..."
+        },
+        {
+          "id": "bba_0255",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "if you follow these instructions do you return to the starting point take eight steps turn around take eight s...",
+          "response_preview": "No, if you follow these instructions, take 8 steps, turn around to that. No, because the instructions say to turn around after tak..."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "No, if you follow these instructions, take 10 steps left and then turn right, you'll end up somewhere else. The instructions don't..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "duopra-duplex",
+      "name": "Duopra (2026-11) · 原生全双工 SOTA 开源模型 (官方 1000ms 全双工)",
+      "tag": "本机实测 · 官方全双工",
+      "protocol": "Chechen123/Duopra 官方流式全双工 (FP32 Thinker/Projector + BF16 Talker, 1000ms 因果 unit, 16560 首块, HT_ref_audio.wav, temp=0.7/top_p=0.8/top_k=100/rep=1.02, 虚拟时钟)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 16.38,
+      "mean_audio_s": 15.64,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 1.32,
+        "clamped_median_s": 1.19,
+        "clamped_p90_s": 2.929,
+        "signed_mean_s": -3.442,
+        "signed_median_s": 1.19,
+        "pos_only_n": 683,
+        "pos_only_mean_s": 1.932,
+        "pos_only_median_s": 2.007,
+        "early_pct": 31.7,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 44.9,
+            "ttfa_s": 1.32,
+            "navigate": 61.2,
+            "object_counting": 44.4,
+            "formal_fallacies": 42.8,
+            "web_of_lies": 31.2
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 153,
+              "metric_label": "准确率 (%)",
+              "value": 61.2,
+              "extra": "TTFA ≥0均值 1.50s · 有符号中位 +1.38s · ASR 平均 33.7 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 111,
+              "metric_label": "准确率 (%)",
+              "value": 44.4,
+              "extra": "TTFA ≥0均值 1.14s · 有符号中位 +1.33s · ASR 平均 14.4 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 107,
+              "metric_label": "准确率 (%)",
+              "value": 42.8,
+              "extra": "TTFA ≥0均值 1.13s · 有符号中位 -4.36s · ASR 平均 37.7 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 78,
+              "metric_label": "准确率 (%)",
+              "value": 31.2,
+              "extra": "TTFA ≥0均值 1.51s · 有符号中位 +1.18s · ASR 平均 51.1 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "Let me analyze the step by step. First, I will check the consistency of the statements and then determine who is telling the truth..."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "Let me work through this. I will check each statement for consistency. If one person tells the truth,"
+        },
+        {
+          "id": "bba_0754",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "Question. Tamika lies. Raymond says Tamika tells the truth. Willian says Raymond tells the truth. Shonda says ...",
+          "response_preview": "I will analyze the statements to determine who is telling the truth. First, I will list the claims and their implications. Tamika ..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "Let me analyze the argument. The first premise is that a schoolmate of Sandra is not a stepsister of Priscilla. The second premise..."
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "I will analyze the argument for deductive validity. First, I will identify the premises and the conclusion. Then, I will check if ..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "that is not a valid argument a valid b invalid b invalid the argument commits the fallacy of affirming the consequent"
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "Let me count the musical instruments for you. Flute, piano, trombone, violin, clued, clarinet, drum, and trumpet."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "Let me count them. One, two."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "You have three objects."
+        },
+        {
+          "id": "bba_0254",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps back...",
+          "response_preview": "I will calculate the final position first."
+        },
+        {
+          "id": "bba_0257",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take six steps for...",
+          "response_preview": "I will calculate the net displacement. First, 6 steps forward is positive 6, then 7 steps backward is negative 7, next 7 steps bac..."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "I will calculate how, by net displacement. First, I will sum the backward steps and forward steps separately. Then do the same for..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "realtime-venus-audio-duplex",
+      "name": "Realtime-Venus-Audio (2026-09) · 同底座全双工竞品 (官方 1000ms 全双工)",
+      "tag": "本机实测 · 官方全双工",
+      "protocol": "inclusionAI/Realtime-Venus-Audio 官方流式全双工 (BF16, 1000ms 因果 unit, HT_ref_audio.wav, temp=0.7/top_p=0.8/top_k=100/rep=1.02, 虚拟时钟; 端到端单模型无外部 Harness, 33.9% 题触发 <delegate>)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 11.52,
+      "mean_audio_s": 9.43,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 1.291,
+        "clamped_median_s": 1.287,
+        "clamped_p90_s": 2.919,
+        "signed_mean_s": -3.838,
+        "signed_median_s": 1.287,
+        "pos_only_n": 632,
+        "pos_only_mean_s": 2.043,
+        "pos_only_median_s": 2.083,
+        "early_pct": 36.8,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 24.0,
+            "ttfa_s": 1.29,
+            "navigate": 29.6,
+            "object_counting": 33.6,
+            "formal_fallacies": 25.6,
+            "web_of_lies": 7.2
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 74,
+              "metric_label": "准确率 (%)",
+              "value": 29.6,
+              "extra": "TTFA ≥0均值 1.22s · 有符号中位 +1.24s · ASR 平均 19.9 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 84,
+              "metric_label": "准确率 (%)",
+              "value": 33.6,
+              "extra": "TTFA ≥0均值 1.02s · 有符号中位 +0.71s · ASR 平均 14.0 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 64,
+              "metric_label": "准确率 (%)",
+              "value": 25.6,
+              "extra": "TTFA ≥0均值 1.05s · 有符号中位 -2.14s · ASR 平均 22.6 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 18,
+              "metric_label": "准确率 (%)",
+              "value": 7.2,
+              "extra": "TTFA ≥0均值 1.88s · 有符号中位 +1.97s · ASR 平均 19.6 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "understand the logic chain we need to check the truthfulness of each statement and find the consistent"
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "Sure, I can answer that. First, I will list the statements, then I will analyze them to find contradictions. Finally, I will deter..."
+        },
+        {
+          "id": "bba_0761",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question, Audrey lies. Conception says Audrey lies. Teresa says Conception tells the truth. Delfina says Teres...",
+          "response_preview": "Sure. I can help. What are you trying to say? Let me check. The answer is no. Pilen does not tell the truth."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "This is a logic question. Let me analyze the argument step by step. Anywhere the given argument, based on expli-"
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "I will answer the question."
+        },
+        {
+          "id": "bba_0004",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? T...",
+          "response_preview": "Sure, I can explain that. Which team do you want to discuss? That's incorrect. The argument commits the fallacy of the undistribut..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "Let me count them for you. You take me the number of musical instruments in a"
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "Let me count them. I see one apple, three bananas, one strawberry, one peach, three oranges, one plum, one raspberry, two grapes, ..."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "You have three objects, 阿道"
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "I will calculate the final displacement. Denet displacement from these instructions. Always face forward, take 9 steps left."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "I will calculate your position step by step. First, I'll start facing forward and take 10 steps left. Then I will take 10 steps fo..."
+        },
+        {
+          "id": "bba_0253",
+          "group": "navigate",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step righ...",
+          "response_preview": "Yes, you return. I will answer the question."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "raon-speechchat-9b-official",
+      "name": "Raon-SpeechChat-9B (2026-04) · 原生全双工强推理基线 (KRAFTON 9B)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "KRAFTON/Raon-SpeechChat-9B 官方全双工 SamplingConfig (temp=0.7, top_p=0.8, top_k=50, Voxtral+Mimi 24kHz/12.5Hz, raon.wav)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 30.67,
+      "mean_audio_s": 46.54,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.023,
+        "clamped_median_s": 0.0,
+        "clamped_p90_s": 0.08,
+        "signed_mean_s": null,
+        "signed_median_s": null,
+        "pos_only_n": null,
+        "pos_only_mean_s": null,
+        "pos_only_median_s": null,
+        "early_pct": 0.0,
+        "is_signed": false
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 55.6,
+            "ttfa_s": 0.02,
+            "navigate": 49.2,
+            "object_counting": 34.8,
+            "formal_fallacies": 59.6,
+            "web_of_lies": 78.8
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 123,
+              "metric_label": "准确率 (%)",
+              "value": 49.2,
+              "extra": "TTFA ≥0均值 0.01s · ASR 平均 138.1 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 87,
+              "metric_label": "准确率 (%)",
+              "value": 34.8,
+              "extra": "TTFA ≥0均值 0.00s · ASR 平均 51.0 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 149,
+              "metric_label": "准确率 (%)",
+              "value": 59.6,
+              "extra": "TTFA ≥0均值 0.06s · ASR 平均 252.4 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 197,
+              "metric_label": "准确率 (%)",
+              "value": 78.8,
+              "extra": "TTFA ≥0均值 0.03s · ASR 平均 128.8 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "The answer is yes. Chandra tells the truth. Here's why. Christian lies, so he is not telling the truth. Sherry says Christian lies..."
+        },
+        {
+          "id": "bba_0753",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christy tells the truth. K says Christy tells the truth. Delbert says Kay lies. Lita says Delbert te...",
+          "response_preview": "Let's analyze the statements step by step. First, Christy tells the truth. This is a direct statement, and we take it as true. Sec..."
+        },
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "Let's analyze the statements step by step. First, Sherry tells the truth. This is a fact, so Sherry is telling the truth. Second, ..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "the argument is valid. Let's break it down. First premise, whoever is a schoolmate of Sandra is not a stepsister of Priscilla. Thi..."
+        },
+        {
+          "id": "bba_0005",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "here comes a perfectly valid argument first premise no son of alexander who is an ancestor of ahmed is a great...",
+          "response_preview": "The argument is valid. Let's analyze this argument step by step. Premise 1. No son of Alexander who is an ancestor of Ahmed is a g..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "the argument is invalid. Here's why. Premise 1 being a cousin of Chris is sufficient for not being a son of Kermit. This means if ..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have 7 musical instruments, flute, piano, trombone, stove, violin, accordion, clarinet, drum, and trumpet. The stove is not a ..."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "you have 10 fruits. Let's break it down. 1 apple, 3 bananas, 1 strawberry, 1 peach, 3 oranges, 1 plum, 1 raspberry, 2 grapes, 1 ne..."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "you have three objects, a fridge, a chair, and a microwave. So the answer is three objects."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "The answer is yes. Let's analyze the it sequence of instructions. First, follow these instructions. Second, return to the starting..."
+        },
+        {
+          "id": "bba_0252",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "if you follow these instructions do you return to the starting point take one step take ten steps take four st...",
+          "response_preview": "The answer is yes. Let's analyze the S sequence. Take 1 step. Take 10 steps. Take 4 steps. Take 1 step. Take 10 steps. Turn right...."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "The path described is a sloop, but not a slo's loop that returns to the starting point. Let's trace the steps carefully. Start at ..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "freeze-omni-official",
+      "name": "Freeze-Omni (2024-11) · 开源原生全双工 (VITA 7B)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "VITA-MLLM/Freeze-Omni 官方 pipeline (Qwen2-7B-Instruct 冻结底座, chunk=16, temp=0.8, top_p=0.8, top_k=20, TiCodec 24kHz)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 13.28,
+      "mean_audio_s": 32.85,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.988,
+        "clamped_median_s": 0.914,
+        "clamped_p90_s": 1.458,
+        "signed_mean_s": null,
+        "signed_median_s": null,
+        "pos_only_n": null,
+        "pos_only_mean_s": null,
+        "pos_only_median_s": null,
+        "early_pct": 0.0,
+        "is_signed": false
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 29.7,
+            "ttfa_s": 0.99,
+            "navigate": 30.8,
+            "object_counting": 36.0,
+            "formal_fallacies": 38.8,
+            "web_of_lies": 13.2
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 77,
+              "metric_label": "准确率 (%)",
+              "value": 30.8,
+              "extra": "TTFA ≥0均值 0.85s · ASR 平均 60.5 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 90,
+              "metric_label": "准确率 (%)",
+              "value": 36.0,
+              "extra": "TTFA ≥0均值 1.06s · ASR 平均 17.1 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 97,
+              "metric_label": "准确率 (%)",
+              "value": 38.8,
+              "extra": "TTFA ≥0均值 1.01s · ASR 平均 110.0 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 33,
+              "metric_label": "准确率 (%)",
+              "value": 13.2,
+              "extra": "TTFA ≥0均值 1.04s · ASR 平均 82.8 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "To answer the question, does Elemo tell the truth? We need to analyze the statements made by each character. 1. Shells the truth. ..."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "To determine if Shalanda tells the truth, let's analyze the statements made by each person. 1. Christian lies. 2. She has Christia..."
+        },
+        {
+          "id": "bba_0754",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "Question. Tamika lies. Raymond says Tamika tells the truth. Willian says Raymond tells the truth. Shonda says ...",
+          "response_preview": "To answer the question, we need to analyze the statements made by each person. Ys. This statement directly contradicts Reim that T..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "The argument presented is, Hoover is a schoolmate of Sanda is not a stepsister of Prascylla. In consequent kints, Hwawafor is not ..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "the argument presented is logical valid. It follows the structure of a catechal silagos, specifically a form known as selent in tr..."
+        },
+        {
+          "id": "bba_0008",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "valid",
+          "question_preview": "Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? T...",
+          "response_preview": "The argument presented is, not being an opponent to F.C. Urk is sufficient for not being an odd beam in a jamir of street. Johnsto..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have a total of seven musical instruments listed at sloot. A piano, a trombone. A violin, an accordion, a clarinet, and a trum..."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "You have a total of four tints. This includes one apple, some bananas, one strawberry, e-peach, three oranges, one plum, one raspb..."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "You have three objects at fridge, a chair, and a microwave."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "If you follow the instructions as given, you would indeed return to the starting point. Here's a step-by-step breakdown. 1. Start ..."
+        },
+        {
+          "id": "bba_0252",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "if you follow these instructions do you return to the starting point take one step take ten steps take four st...",
+          "response_preview": "Sure, I can help you with that. If you follow these instructions, you will indeed return to the starting point. Here's how. 1. Tic..."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "Sure. Let's follow the instructions step by step. 1. Start at the beginning point. 2. Always face forward. 3. Take 1 step backward..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "nemotron-voicechat-11b-official",
+      "name": "NemotronLabs-VoiceChat-11B (2026-08) · 开源原生全双工 (NVIDIA 11B)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "NVIDIA-NeMo/Speech nemotron-labs-voicechat 官方流式全双工 (80ms 帧, greedy temp=0, EOU=40 帧, Aria 22.05kHz TTS)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 5.32,
+      "mean_audio_s": 19.76,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.181,
+        "clamped_median_s": 0.0,
+        "clamped_p90_s": 0.48,
+        "signed_mean_s": -6.62,
+        "signed_median_s": -1.12,
+        "pos_only_n": 455,
+        "pos_only_mean_s": 0.398,
+        "pos_only_median_s": 0.4,
+        "early_pct": 54.5,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 40.5,
+            "ttfa_s": 0.18,
+            "navigate": 39.6,
+            "object_counting": 34.4,
+            "formal_fallacies": 43.6,
+            "web_of_lies": 44.4
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 99,
+              "metric_label": "准确率 (%)",
+              "value": 39.6,
+              "extra": "TTFA ≥0均值 0.22s · 有符号中位 +0.24s · ASR 平均 36.2 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 86,
+              "metric_label": "准确率 (%)",
+              "value": 34.4,
+              "extra": "TTFA ≥0均值 0.17s · 有符号中位 -1.12s · ASR 平均 17.3 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 109,
+              "metric_label": "准确率 (%)",
+              "value": 43.6,
+              "extra": "TTFA ≥0均值 0.13s · 有符号中位 -13.60s · ASR 平均 60.8 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 111,
+              "metric_label": "准确率 (%)",
+              "value": 44.4,
+              "extra": "TTFA ≥0均值 0.21s · 有符号中位 -0.96s · ASR 平均 42.8 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "Yes, Eleanor tells the truth. Since only one person can tell the truth, and the statements form a chain where each person refers t..."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "Yes, Shalanda tells the truth. Since Delbert says Shalanda lies, Delbert must be lying. Therefore, Shalanda must be telling the tr..."
+        },
+        {
+          "id": "bba_0754",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "Question. Tamika lies. Raymond says Tamika tells the truth. Willian says Raymond tells the truth. Shonda says ...",
+          "response_preview": "Yes, Eleanor tells the truth. Since Raymond says Tamara tells the truth, Tamara says Raymond tells the truth, Raymond must be trut..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "The argument is valid. The premises explicitly state that being a schoolmate of Sandra is not the same as being a stepsister of Pr..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "Second, the fact that you are a cousin of, that is a class, the argument is actually valid, it is a common formal, A, valid, B, th..."
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "It is not The argument The argument is not always valid because the first premise is not always true. The answer is invalid"
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You have six musical instruments, a flute phone, sleep or some."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "You have a total of 10 fruits. You have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two gr..."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "You have three objects, a fridge, a chair, and a microwave."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "Yes, you will return to the starting point. By following the instructions, the movements cancel each other out, resulting in a net..."
+        },
+        {
+          "id": "bba_0252",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "if you follow these instructions do you return to the starting point take one step take ten steps take four st...",
+          "response_preview": "Yes, you will return to the starting point. The instructions form a closed loop that brings you back to the initial position."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "No. You will not return to the starting point. Following the instructions results in a net movement of 9 steps forward, leaving yo..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "personaplex-7b-v1-official",
+      "name": "PersonaPlex 7B v1 (2026-01) · 开源原生全双工 (NVIDIA 7B · Moshi 架构)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "NVIDIA/personaplex 官方 offline.py (NATF2.pt, temp_audio=0.8, temp_text=0.7, topk=250/25, Mimi 24kHz/12.5Hz 全双工流式)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 23.47,
+      "mean_audio_s": 22.22,
+      "ttfa_summary": {
+        "n": 888,
+        "clamped_mean_s": 0.081,
+        "clamped_median_s": 0.0,
+        "clamped_p90_s": 0.206,
+        "signed_mean_s": null,
+        "signed_median_s": null,
+        "pos_only_n": null,
+        "pos_only_mean_s": null,
+        "pos_only_median_s": null,
+        "early_pct": 0.0,
+        "is_signed": false
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 30.0,
+            "ttfa_s": 0.08,
+            "navigate": 38.0,
+            "object_counting": 11.6,
+            "formal_fallacies": 41.6,
+            "web_of_lies": 28.8
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 95,
+              "metric_label": "准确率 (%)",
+              "value": 38.0,
+              "extra": "TTFA ≥0均值 0.05s · ASR 平均 32.2 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 29,
+              "metric_label": "准确率 (%)",
+              "value": 11.6,
+              "extra": "TTFA ≥0均值 0.13s · ASR 平均 23.0 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 104,
+              "metric_label": "准确率 (%)",
+              "value": 41.6,
+              "extra": "TTFA ≥0均值 0.09s · ASR 平均 64.9 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 72,
+              "metric_label": "准确率 (%)",
+              "value": 28.8,
+              "extra": "TTFA ≥0均值 0.05s · ASR 平均 33.8 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "hey let me know if you have any um sharing the truth yeah now mary tells the truth she finally breaks the silence okay cake it say..."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "christian laws okay okay share a laugh yeah tell the truth right right no difference yeah a law tells the truth"
+        },
+        {
+          "id": "bba_0754",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "Question. Tamika lies. Raymond says Tamika tells the truth. Willian says Raymond tells the truth. Shonda says ...",
+          "response_preview": "hey let me hmm yeah that right William agrees okay so yeah Vanessa thinks right Elena supports it okay so the answer is yes he doe..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "Hey, let me... Hmm, a perfectly valid argument. Yeah, the classic one. Right, so basically you're... Yeah, given the explicit prem..."
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "yeah it's right vitamin a is an ingredient in liquid okay so bc yeah that's right vitamin a well given the premise it's yeah that'..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "hate. Well, it's not. Yeah. Right. They're just totally different people. Yeah, that's the one. I'd say it's invalid. The premise ..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "Hey, oh, cool, nice, yeah, nice, that's a good mix, how many do you, okay, what's the question, like, how many musical instruments..."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "hey let me you have an apple you have a strawberry and a peach you have seven fruits"
+        },
+        {
+          "id": "bba_0506",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "2",
+          "question_preview": "I have a car, and a toaster. How many objects do I have? Answer the question.",
+          "response_preview": "Hey. Yeah. All right, you got- Mmm. It's just two objects, the toaster and you."
+        },
+        {
+          "id": "bba_0252",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "if you follow these instructions do you return to the starting point take one step take ten steps take four st...",
+          "response_preview": "Hey, let me know if you... Yeah, you just... Alright, take that one step. Okay, four steps it is. Ten steps, got it. Right, turn a..."
+        },
+        {
+          "id": "bba_0253",
+          "group": "navigate",
+          "passed": false,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step righ...",
+          "response_preview": "I'm not sure. I think we face forward, yeah. Okay, take three steps left. You could try a pizza, maybe a veggie one, or a gerger. ..."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "no you don't go yes at four one step backward you have nine steps left two steps backward take six steps forward four steps backwa..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "personaplex-rl-seamless-official",
+      "name": "PersonaPlex-RL-Seamless (2026-06) · 全双工 RL 后训练 (Kyutai 7B GRPO)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "kyutai/personaplex-rl-seamless 官方同参对比 (NATF2.pt + QA teacher prompt, temp_audio=0.8, temp_text=0.7, topk=250/25, Mimi 24kHz/12.5Hz)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 21.47,
+      "mean_audio_s": 22.07,
+      "ttfa_summary": {
+        "n": 909,
+        "clamped_mean_s": 0.099,
+        "clamped_median_s": 0.0,
+        "clamped_p90_s": 0.138,
+        "signed_mean_s": null,
+        "signed_median_s": null,
+        "pos_only_n": null,
+        "pos_only_mean_s": null,
+        "pos_only_median_s": null,
+        "early_pct": 0.0,
+        "is_signed": false
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 31.2,
+            "ttfa_s": 0.1,
+            "navigate": 37.6,
+            "object_counting": 12.4,
+            "formal_fallacies": 44.0,
+            "web_of_lies": 30.8
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 94,
+              "metric_label": "准确率 (%)",
+              "value": 37.6,
+              "extra": "TTFA ≥0均值 0.06s · ASR 平均 30.5 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 31,
+              "metric_label": "准确率 (%)",
+              "value": 12.4,
+              "extra": "TTFA ≥0均值 0.22s · ASR 平均 23.2 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 110,
+              "metric_label": "准确率 (%)",
+              "value": 44.0,
+              "extra": "TTFA ≥0均值 0.02s · ASR 平均 66.4 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 77,
+              "metric_label": "准确率 (%)",
+              "value": 30.8,
+              "extra": "TTFA ≥0均值 0.08s · ASR 平均 29.2 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "okay the christian laws basically they cover things like respecting other people keeping the sad not lying not stealing and doing ..."
+        },
+        {
+          "id": "bba_0752",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Veena tells the truth. Helene says Veena lies. Candy says Helene tells the truth. Jamie says Candy l...",
+          "response_preview": "I think yeah right I'm not sure if Kat tells the truth I think she's more of a mystery you know"
+        },
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "hey let me know if you hmm yeah she'd no way right alexi is honest yeah she's straight up too okay what's the question"
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "I think the Yeah, that's Basically, Sandra is the stepsister The explicitly stated premise is that Sandra is the stepsister, right..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "yeah right being a cousin once so basically whoever that is and I'd say it's validly valid alright invalid what"
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "Yeah, it can be Right, vitamin A is Okay, so the Right, it's not in there. Well, the conclusion is invalid because we don't have t..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "wow that's a nice nice cool I'd say you have yeah what instrument did you play at the jam session"
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "yeah that's cool I think you have 11 fruits right the apples the bananas the berries the grapes the plum the strawberries the rasp..."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "okay well you have a fridge a chair and a microwave so three objects total"
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "yeah you basically if you pull back there on 9 you end up you end up at the starting point again you go 4 steps backward options w..."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "well if you follow the yeah okay take 10 steps left all right 10 steps forward seven steps forward two steps forward yes or no is ..."
+        },
+        {
+          "id": "bba_0254",
+          "group": "navigate",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps back...",
+          "response_preview": "yeah if you if you okay 10 steps back alright 17 steps back yeah 18 steps right alright 18 steps right okay 3 steps left no that's..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "flm-audio-official",
+      "name": "FLM-Audio (2025-09) · 开源原生全双工 (CofeAI 7B)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "CofeAI/FLM-Audio 官方双通道流式全双工 (temp_text=0.01, temp_audio=0.5, top_k=1, rep=1.03/1.2, Mimi 24kHz/12.5Hz)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 2.77,
+      "mean_audio_s": 24.51,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.304,
+        "clamped_median_s": 0.4,
+        "clamped_p90_s": 0.64,
+        "signed_mean_s": -6.155,
+        "signed_median_s": 0.4,
+        "pos_only_n": 641,
+        "pos_only_mean_s": 0.474,
+        "pos_only_median_s": 0.48,
+        "early_pct": 35.9,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 19.6,
+            "ttfa_s": 0.3,
+            "navigate": 30.4,
+            "object_counting": 4.4,
+            "formal_fallacies": 17.6,
+            "web_of_lies": 26.0
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 76,
+              "metric_label": "准确率 (%)",
+              "value": 30.4,
+              "extra": "TTFA ≥0均值 0.35s · 有符号中位 +0.40s · ASR 平均 57.6 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 11,
+              "metric_label": "准确率 (%)",
+              "value": 4.4,
+              "extra": "TTFA ≥0均值 0.37s · 有符号中位 +0.40s · ASR 平均 51.0 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 44,
+              "metric_label": "准确率 (%)",
+              "value": 17.6,
+              "extra": "TTFA ≥0均值 0.13s · 有符号中位 -22.08s · ASR 平均 61.9 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 65,
+              "metric_label": "准确率 (%)",
+              "value": 26.0,
+              "extra": "TTFA ≥0均值 0.36s · 有符号中位 +0.40s · ASR 平均 57.7 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "Yes, Eleanor tells the truth. She is the only one who knows the truth about the matter. Go self, how it tells the truth. She is th..."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "The question is asking who tells the truth in the given scenario. The answer to this question is Delbert because he is the one who..."
+        },
+        {
+          "id": "bba_0754",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "Question. Tamika lies. Raymond says Tamika tells the truth. Willian says Raymond tells the truth. Shonda says ...",
+          "response_preview": "Yes. Eleanor tells the truth. The correct answer is yes. Yes. Tira, Tira, Tira, Tira, Tira, Tira, Tira, Tira, Tira, Tira, Tira, Ti..."
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "The valid? The argument is valid because premises are true and the conclusion logic follows from them. However, it is not necessar..."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "Sisters can also share experiences and challenges together, which can help them navigate life's ups and downs. Additionally, siste..."
+        },
+        {
+          "id": "bba_0003",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "valid",
+          "question_preview": "Some football fans admire various clubs, others love only a single team. But who is a fan of whom precisely? T...",
+          "response_preview": "The argument is valid. The premises logically lead to the conclusion that being an admirer of Karabat FK is necessary for being an..."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "You've had a piano, a trombo, a clarinet, a clarinet, a drum, two lamps, and a trumpet. So you have a total of said musical instru..."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "Cr fruits, B, sir fruits, B, sir fruits, B, sir fruits, B, sir fruits, B, sir fruits, B, sir fruits, B, sir fruits, B, sir fruits,..."
+        },
+        {
+          "id": "bba_0506",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "2",
+          "question_preview": "I have a car, and a toaster. How many objects do I have? Answer the question.",
+          "response_preview": "You have one car and a toaster. How many objects do you have in total? Answer r card car toaster equals rd objects. You can also c..."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "Yes. The answer is yes. The given instructions are a sequence of steps that can be followed to reach the starting point. Each step..."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "Yes. The answer to the question is yes. The given instructions are a series of yes-no questions that lead to the conclusion that a..."
+        },
+        {
+          "id": "bba_0253",
+          "group": "navigate",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step righ...",
+          "response_preview": "The answer to the question is yes. The given instructions state that always face forward and take one step right, which means that..."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    },
+    {
+      "id": "moshi-official",
+      "name": "Kyutai Moshi (2024-09) · 原生全双工开创基线 (Moshiko 7B)",
+      "tag": "本机实测 · 官方参数",
+      "protocol": "kyutai/moshiko-pytorch-bf16 官方 LMGen (temp=0.8, temp_text=0.7, topk=250/25, 2.0s 问候预热, Mimi 24kHz/12.5Hz)",
+      "judge_family": "aa-gpt6-luna-official",
+      "completed_outputs": 1000,
+      "total_items": 1000,
+      "mean_latency_s": 0.74,
+      "mean_audio_s": 3.73,
+      "ttfa_summary": {
+        "n": 1000,
+        "clamped_mean_s": 0.518,
+        "clamped_median_s": 0.0,
+        "clamped_p90_s": 1.216,
+        "signed_mean_s": -0.288,
+        "signed_median_s": -1.2,
+        "pos_only_n": 315,
+        "pos_only_mean_s": 1.645,
+        "pos_only_median_s": 0.796,
+        "early_pct": 68.5,
+        "is_signed": true
+      },
+      "tracks": {
+        "asr": {
+          "track": "asr",
+          "status": "complete",
+          "available": 1000,
+          "total": 1000,
+          "values": {
+            "overall": 24.0,
+            "ttfa_s": 0.52,
+            "navigate": 13.6,
+            "object_counting": 17.2,
+            "formal_fallacies": 38.0,
+            "web_of_lies": 27.2
+          },
+          "details": [
+            {
+              "split": "navigate",
+              "n": 250,
+              "correct": 34,
+              "metric_label": "准确率 (%)",
+              "value": 13.6,
+              "extra": "TTFA ≥0均值 0.55s · 有符号中位 -0.24s · ASR 平均 7.0 词"
+            },
+            {
+              "split": "object_counting",
+              "n": 250,
+              "correct": 43,
+              "metric_label": "准确率 (%)",
+              "value": 17.2,
+              "extra": "TTFA ≥0均值 0.12s · 有符号中位 -1.44s · ASR 平均 9.1 词"
+            },
+            {
+              "split": "formal_fallacies",
+              "n": 250,
+              "correct": 95,
+              "metric_label": "准确率 (%)",
+              "value": 38.0,
+              "extra": "TTFA ≥0均值 0.96s · 有符号中位 -0.56s · ASR 平均 11.5 词"
+            },
+            {
+              "split": "web_of_lies",
+              "n": 250,
+              "correct": 68,
+              "metric_label": "准确率 (%)",
+              "value": 27.2,
+              "extra": "TTFA ≥0均值 0.44s · 有符号中位 -1.20s · ASR 平均 10.6 词"
+            }
+          ]
+        }
+      },
+      "featured_cases": [
+        {
+          "id": "bba_0750",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Sherry tells the truth. Vanell says Sherry tells the truth. Alexis says Vanell lies. Michaela says A...",
+          "response_preview": "I'm not sure, I'll check and get back to you."
+        },
+        {
+          "id": "bba_0751",
+          "group": "web_of_lies",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "Question. Christian lies. Sherry says Christian lies. Delbert says Sherry lies. Jerry says Delbert tells the t...",
+          "response_preview": "So this means Jerry tells the truth? Okay, I see."
+        },
+        {
+          "id": "bba_0753",
+          "group": "web_of_lies",
+          "passed": true,
+          "reference": "No",
+          "question_preview": "Question. Christy tells the truth. K says Christy tells the truth. Delbert says Kay lies. Lita says Delbert te...",
+          "response_preview": "No, I think she says Christie tells the truth. Yeah, I think that's right. I think that's right. I think so. Yeah?"
+        },
+        {
+          "id": "bba_0000",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument. First of all, whoever is a schoolmate of Sondra is not a stepsister of ...",
+          "response_preview": "It's a valid argument if you assume that the given premise is true."
+        },
+        {
+          "id": "bba_0002",
+          "group": "formal_fallacies",
+          "passed": false,
+          "reference": "invalid",
+          "question_preview": "it is not always easy to see which chemicals are contained in our consumer products. The following argument pe...",
+          "response_preview": "Well, the premise is not true. That's not what it said."
+        },
+        {
+          "id": "bba_0001",
+          "group": "formal_fallacies",
+          "passed": true,
+          "reference": "invalid",
+          "question_preview": "Here comes a perfectly valid argument, first, being a cousin of Chris is sufficient for not being a son of Ker...",
+          "response_preview": "Yeah, it's a deductive argument, but it's not a valid argument."
+        },
+        {
+          "id": "bba_0500",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "8",
+          "question_preview": "I have a flute, a piano, a trombone, four stoves, a violin, an accordion, a clarinet, a drum, two lamps, and a...",
+          "response_preview": "That's a lot. Yeah, it's a lot."
+        },
+        {
+          "id": "bba_0501",
+          "group": "object_counting",
+          "passed": false,
+          "reference": "15",
+          "question_preview": "I have an apple, three bananas, a strawberry, a peach, three oranges, a plum, a raspberry, two grapes, a necta...",
+          "response_preview": "That's a lot of fruits. You have 10 fruits in total."
+        },
+        {
+          "id": "bba_0502",
+          "group": "object_counting",
+          "passed": true,
+          "reference": "3",
+          "question_preview": "I have a fridge, a chair, and a microwave. How many objects do I have? Answer the question.",
+          "response_preview": "Great, now let's talk about your fridge. You have three objects."
+        },
+        {
+          "id": "bba_0250",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step back...",
+          "response_preview": "I'm making progress."
+        },
+        {
+          "id": "bba_0251",
+          "group": "navigate",
+          "passed": false,
+          "reference": "No",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take 10 steps left...",
+          "response_preview": "i'm on the right track okay i'm almost there what's next i think i'm almost there"
+        },
+        {
+          "id": "bba_0253",
+          "group": "navigate",
+          "passed": true,
+          "reference": "Yes",
+          "question_preview": "If you follow these instructions, do you return to the starting point? Always face forward. Take one step righ...",
+          "response_preview": "Yes, I'm well aware of my movements."
+        }
+      ],
+      "has_cases": false,
+      "sampled_case_count": 0
+    }
+  ],
+  "glossary": [
+    [
+      "End-to-End Audio→ASR 口径",
+      "严格对齐 Artificial Analysis Speech-to-Speech 官方实时榜：仅评判端到端模型输出语音经 faster-whisper-large-v3-turbo 转写后的结果（不计 Thinker Text 轨）。Judge 统一采用 Artificial Analysis 完整 6 规则官方提示词（无额外严格系统提示）+ 经 12 题边界审计与 64 并发零错误验证的 Klink gpt-6-luna-official（旧首云 gpt-4o 结果保留在原目录供对照）。"
+    ],
+    [
+      "TTFA 首音延迟",
+      "流式模型在用户提问音频结束到模型首段可听语音（RMS > -40 dBFS）之间的平均等待时长，按 max(0, first_audible_audio_s − input_duration_s) 汇总（与 AA / Raon / PersonaPlex 相同口径）；全双工模型在 BBA 尾部提示语（如 'Options. Valid. Invalid. Answer the question.'）期间提前开口记为 0s 等待，鼠标悬停或看分子集/逐案例可查看非抢话均值与原始有符号延迟。非流式回合制基线记为 —。"
+    ],
+    [
+      "Formal Fallacies / Navigate / Object Counting / Web of Lies",
+      "源自 BBH 四大硬核逻辑推理子集，由 23 种 TTS 声音朗读；平均单题音频约 19.6 秒。"
+    ]
+  ],
+  "sampled_cases_note": "公开展示页保留全部 12 个模型在 1,000 题上的完整总榜与分子集成绩；逐案例音频与 Token 序列按 4 分类各均匀抽样 25 题（共 100 题），完整打包 MineCPM V1.8.6（Thinking ON 与 Thinking OFF）以支持同题对照。"
+}
